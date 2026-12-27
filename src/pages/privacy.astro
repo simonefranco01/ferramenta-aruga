@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, email, telHref, phoneDisplay } from '../lib/site';
+import { site, seo, email, telHref, phoneDisplay } from '../lib/site';
 import { url } from '../lib/url';
 ---
 <Base
@@ -12,28 +12,34 @@ import { url } from '../lib/url';
     <div class="container-narrow pad-y">
       <h1 class="h1-service" style="font-size:clamp(38px,5vw,64px);margin-bottom:28px">Informativa privacy</h1>
       <div class="prose">
-        <p>Questa informativa spiega come trattiamo i dati personali che ci invii compilando il modulo di richiesta preventivo di questo sito.</p>
+        <p>Informativa ai sensi dell'art. 13 del Regolamento UE 2016/679 (GDPR). Aggiornata il 27 dicembre 2026.</p>
 
-        <h2>Titolare del trattamento</h2>
-        <p>{site.legalName}, {site.address.street}, {site.address.city}. P.IVA {site.vatId}. Telefono: <a href={telHref}>{phoneDisplay}</a>{email && <>. Email: <a href={`mailto:${email}`}>{email}</a></>}.</p>
+        <h2>Chi tratta i tuoi dati</h2>
+        <p>{site.legalName}, {site.address.street}, {seo.postalCode} {site.address.city} ({site.address.region}). P.IVA {site.vatId}. Telefono: <a href={telHref}>{phoneDisplay}</a>{email && <>. Email: <a href={`mailto:${email}`}>{email}</a></>}.</p>
+        <p>Per ogni richiesta sulla privacy puoi chiamarci, scriverci a questo indirizzo, usare il modulo del sito o passare in negozio.</p>
 
-        <h2>Quali dati raccogliamo</h2>
-        <p>Solo quelli che inserisci nel modulo: nome, numero di telefono, descrizione del problema, servizio scelto, modo in cui preferisci essere ricontattato e, se lo indichi, l'indirizzo email. Se ci scrivi su WhatsApp, vale anche l'informativa di quel servizio.</p>
+        <h2>Quando ci chiedi un preventivo</h2>
+        <p>Usiamo nome, telefono, servizio scelto, messaggio{email && ', email se la indichi'} e modo in cui vuoi essere ricontattato per risponderti e preparare il preventivo. La base giuridica sono le misure precontrattuali che hai richiesto (art. 6.1.b). Se scrivi per conto di un'impresa o di una struttura, è il nostro interesse legittimo a rispondere alle richieste commerciali (art. 6.1.f).</p>
+        <p>Nome, telefono e messaggio sono necessari: senza non possiamo risponderti. Non usiamo questi dati per inviarti promozioni.</p>
 
-        <h2>Perché li usiamo</h2>
-        <p>Per rispondere alla tua richiesta e prepararti il preventivo. Il consenso che ci dai spuntando la casella è la base del trattamento. Non usiamo i dati per altri scopi e non li vendiamo.</p>
+        <h2>Se diventi cliente</h2>
+        <p>Trattiamo i dati per fare il lavoro o la vendita e rispettare gli obblighi fiscali (art. 6.1.b e 6.1.c).</p>
 
-        <h2>Come inviamo il modulo</h2>
-        <p>Il sito è statico. Il modulo viene inoltrato alla nostra casella email tramite un servizio esterno di gestione dei moduli (Formspree), che agisce come nostro fornitore e può trattare i dati anche fuori dallo Spazio Economico Europeo.</p>
+        <h2>Quando visiti il sito</h2>
+        <p>Il sito è ospitato su GitHub Pages. GitHub registra l'indirizzo IP dei visitatori per ragioni di sicurezza. La base giuridica è l'interesse legittimo a tenere il sito disponibile e protetto (art. 6.1.f). I tempi di conservazione li stabilisce GitHub: i criteri sono nella <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">sua informativa</a>. Il sito non ha statistiche né pubblicità. La mappa di Google si carica solo se clicchi: i dettagli sono nella <a href={url('/cookie-policy/')}>cookie policy</a>.</p>
 
-        <h2>Quanto conserviamo i dati</h2>
-        <p>Per il tempo necessario a rispondere e a gestire il preventivo; poi li cancelliamo, salvo obblighi di legge.</p>
+        <h2>Chi riceve i dati</h2>
+        <p>Chi in negozio segue la tua richiesta e i fornitori che lavorano per noi: Formspree, Inc. per il modulo, il servizio di posta su cui leggiamo i messaggi, GitHub per l'hosting, chi mantiene il sito. Se il lavoro lo richiede, anche l'artigiano o il fabbro che lo esegue e chi ci assiste per gli adempimenti fiscali. Non vendiamo i dati.</p>
 
-        <h2>Cookie e servizi esterni</h2>
-        <p>Il sito non usa cookie di profilazione e non ha strumenti di analisi attivi. La mappa è di Google Maps e viene caricata solo se accetti i contenuti esterni nel pop-up dei cookie (o se clicchi "Mostra la mappa"): in quel caso Google può usare cookie di terze parti. I pulsanti che aprono Google Maps o WhatsApp portano a servizi esterni, con le loro informative. Dettagli nella <a href={url('/cookie-policy/')}>cookie policy</a>.</p>
+        <h2>Dati fuori dall'Unione europea</h2>
+        <p>Formspree conserva i messaggi negli Stati Uniti e dichiara di applicare le clausole contrattuali standard della Commissione europea. GitHub può trattare dati negli Stati Uniti e dichiara di aderire all'EU-US Data Privacy Framework. Puoi chiederci informazioni su queste garanzie.</p>
+
+        <h2>Per quanto tempo</h2>
+        <p>Cancelliamo le richieste senza seguito 6 mesi dopo l'ultimo contatto, sia dalla posta sia da Formspree. Conserviamo i documenti fiscali per 10 anni.</p>
 
         <h2>I tuoi diritti</h2>
-        <p>Puoi chiederci in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso o opporti al trattamento, e puoi revocare il consenso. Scrivici o chiamaci ai recapiti qui sopra. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+        <p>Puoi chiedere accesso, correzione, cancellazione, limitazione e portabilità dei dati, e opporti ai trattamenti basati sull'interesse legittimo. Rispondiamo entro un mese. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+        <p>Non prendiamo decisioni basate solo su trattamenti automatizzati.</p>
       </div>
     </div>
   </section>

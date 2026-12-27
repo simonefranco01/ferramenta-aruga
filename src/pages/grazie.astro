@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { telHref, phoneDisplay, waLink, waQuoteMessage } from '../lib/site';
+import { telHref, phoneDisplay, email, whatsappNumber, waLink, waQuoteMessage } from '../lib/site';
 import { url } from '../lib/url';
 
 const wa = waLink(waQuoteMessage());
@@ -14,7 +14,7 @@ const wa = waLink(waQuoteMessage());
   <section class="section bg-yellow">
     <div class="container page-hero" style="max-width:880px;margin:0 auto">
       <h1 class="h1-service" style="font-size:clamp(40px,6vw,76px)">Grazie, abbiamo ricevuto la tua richiesta.</h1>
-      <p class="lead">Ti rispondiamo di solito entro poche ore in orario di negozio, nel modo che hai scelto. Il preventivo è gratuito.</p>
+      <p class="lead">{email || whatsappNumber ? 'Ti rispondiamo di solito entro poche ore in orario di negozio, nel modo che hai scelto.' : 'Ti richiamiamo di solito entro poche ore in orario di negozio.'} Il preventivo è gratuito.</p>
       <div class="btn-row" style="margin-top:28px">
         {wa && (
           <a href={wa} class="btn btn-blue btn-lg" target="_blank" rel="noopener" data-track="whatsapp" data-track-where="grazie">

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-trasparente.png';
-import { site, telHref, phoneDisplay, email, socialLinks } from '../lib/site';
+import { site, seo, telHref, phoneDisplay, email, socialLinks } from '../lib/site';
 import { services } from '../data/services';
 import { url } from '../lib/url';
 ---
@@ -11,7 +11,7 @@ import { url } from '../lib/url';
       <div class="footer-logo">
         <Image src={logo} alt="Ferramenta Aruga dal 1986" width={400} height={77} />
       </div>
-      <a href={site.mapsUrl} target="_blank" rel="noopener">{site.address.street}, {site.address.city}</a>
+      <a href={site.mapsUrl} target="_blank" rel="noopener">{site.address.street}, {seo.postalCode} {site.address.city} ({site.address.region})</a>
     </div>
     <div class="footer-col" style="gap:6px">
       <strong>Orari</strong>
@@ -37,12 +37,7 @@ import { url } from '../lib/url';
       <a href={url('/contatti/')}>Contatti</a>
       <a href={url('/privacy/')}>Privacy</a>
       <a href={url('/cookie-policy/')}>Cookie policy</a>
-      <button type="button" class="link-btn" data-cookie-prefs>Preferenze cookie</button>
     </div>
   </div>
-  <div class="footer-bottom">© {site.name} · dal {site.foundingYear} · {site.legalName} · P.IVA {site.vatId}</div>
+  <div class="footer-bottom">© {site.name} · dal {site.foundingYear} · {site.legalName} · {site.address.street}, {seo.postalCode} {site.address.city} ({site.address.region}) · P.IVA {site.vatId}</div>
 </footer>
-<script>
-  import { openConsentBanner } from '../scripts/consent';
-  document.querySelectorAll('.site-footer [data-cookie-prefs]').forEach((b) => b.addEventListener('click', openConsentBanner));
-</script>

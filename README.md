@@ -57,15 +57,11 @@ Il componente è `src/components/PhotoPlaceholder.astro`: senza `src` mostra il 
 
 I loghi in `src/assets/` sono ritagliati da un JPEG. **Serve il vettoriale originale (SVG/AI)** per sostituirli e rifare la divisione T/resto per l'animazione del martello. Favicon e immagine Open Graph si rigenerano con `npm run icons`.
 
-## Cookie e mappa
+## Cookie, mappa e privacy
 
-Il pop-up cookie (`src/components/CookieBanner.astro`) salva la scelta in `localStorage` (chiave `aruga-cookie-consent`). La mappa di Google Maps in "Dove siamo" si carica solo con "Accetta tutti" o dopo il clic su "Mostra la mappa". Il link "Preferenze cookie" nel footer riapre il pop-up. Se in futuro si aggiungono strumenti di analisi o altri servizi con cookie, vanno collegati allo stesso consenso (`src/scripts/consent.ts`).
+Il sito non usa cookie né statistiche, quindi non ha un banner. La mappa di Google si carica solo dopo il clic su "Mostra la mappa", accanto all'avviso. **Se si aggiungono statistiche, pixel, video o altri servizi esterni**, prima vanno bloccati fino al consenso (serve un banner con Rifiuta e Accetta uguali) e vanno aggiornate `/privacy/` e `/cookie-policy/`.
 
-La pagina `/cookie-policy/` e `/privacy/` sono testi base: **vanno verificati dal titolare**.
-
-## Privacy
-
-`/privacy/` contiene un'informativa base per il form. **Il testo va verificato dal titolare** (in particolare tempi di conservazione e servizio usato per l'invio).
+Il modulo non ha la casella "accetto la privacy": la base giuridica è la richiesta di preventivo, basta l'informativa accanto al pulsante. Le richieste senza seguito vanno cancellate dopo 6 mesi, dalla posta e da Formspree.
 
 ## Pubblicazione
 

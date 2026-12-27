@@ -24,7 +24,7 @@
     "tel": "+390113241363"
   },
   "whatsapp": "[DA INSERIRE: numero con prefisso internazionale, es. 393331234567]",
-  "email": "[DA INSERIRE]",
+  "email": "ferramenta.aruga1986@gmail.com",
   "formEndpoint": "https://formspree.io/f/moeearjg",
 
   "hours": {
@@ -39,10 +39,10 @@
     ]
   },
 
-  "rating": { "value": 4.8, "count": 208 },
+  "rating": { "value": 4.8, "count": 217 },
 
   "seo": {
-    "postalCode": "",
+    "postalCode": "10136",
     "latitude": "",
     "longitude": "",
     "sameAs": []

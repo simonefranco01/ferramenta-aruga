@@ -4,7 +4,6 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
-import CookieBanner from '../components/CookieBanner.astro';
 import { site } from '../lib/site';
 import { storeJsonLd, breadcrumbJsonLd } from '../lib/schema';
 import { url, absoluteUrl } from '../lib/url';
@@ -71,10 +70,11 @@ const schemas = [business, ...crumbs, ...jsonLd];
     </main>
     <Footer />
     <MobileBar ctaHref={ctaHref} />
-    <CookieBanner />
     <script>
       import '../scripts/motion';
       import '../scripts/track';
+      // Il pop-up cookie non serve più: elimina la vecchia scelta salvata nel browser.
+      try { localStorage.removeItem('aruga-cookie-consent'); } catch { /* memoria non disponibile */ }
     </script>
   </body>
 </html>

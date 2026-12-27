@@ -22,9 +22,9 @@ const waMessages = Object.fromEntries(
 );
 
 const prefs = [
+  'Telefono', // sempre per primo: è l'unico dato di contatto obbligatorio
   whatsappNumber && 'WhatsApp',
   email && 'Email',
-  'Telefono',
 ].filter(Boolean) as string[];
 ---
 <section id={id} class="section bg-yellow" aria-labelledby={`${id}-title`}>
@@ -102,13 +102,7 @@ const prefs = [
         </div>
       )}
 
-      <div class="field">
-        <label class="consent">
-          <input id="qf-privacy" type="checkbox" name="privacy" value="accettata" required aria-describedby="qf-privacy-err" />
-          <span>Ho letto l'<a href={url('/privacy/')}>informativa privacy</a> e acconsento al trattamento dei dati per ricevere il preventivo.</span>
-        </label>
-        <p id="qf-privacy-err" class="field-error" hidden></p>
-      </div>
+      <p class="form-privacy" id="qf-privacy-nota">Useremo i tuoi dati solo per rispondere alla richiesta e preparare il preventivo. Nome, telefono e messaggio sono necessari. Non inserire documenti o dati sulla salute. Leggi l'<a href={url('/privacy/')}>informativa privacy</a>.</p>
 
       <button type="submit" class="submit">Invia</button>
       <p class="form-status" role="status" aria-live="polite" data-form-status></p>
@@ -127,7 +121,6 @@ const prefs = [
     emailVuota: 'Scrivi la tua email, così possiamo risponderti.',
     emailErrata: "L'email non sembra corretta (esempio: nome@esempio.it).",
     messaggio: 'Descrivi in breve il problema.',
-    privacy: "Per inviare la richiesta devi accettare l'informativa privacy.",
     invio: 'Invio in corso…',
     nonAttivo: 'Il modulo non è ancora attivo. Per ora chiamaci allo 011 324 1363.',
     errore: 'Non siamo riusciti a inviare la richiesta. Riprova tra poco oppure chiamaci allo 011 324 1363.',
@@ -183,12 +176,11 @@ const prefs = [
           if (!v) return MSG.emailVuota;
           return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : MSG.emailErrata;
         case 'messaggio': return v.length < 3 ? MSG.messaggio : '';
-        case 'privacy': return el.checked ? '' : MSG.privacy;
       }
       return '';
     }
 
-    const fields = ['nome', 'telefono', 'email', 'messaggio', 'privacy'];
+    const fields = ['nome', 'telefono', 'email', 'messaggio'];
     function validate(): HTMLElement | null {
       let first: HTMLElement | null = null;
       for (const name of fields) {
@@ -203,7 +195,7 @@ const prefs = [
 
     fields.forEach((name) => {
       const el = form.elements.namedItem(name) as HTMLInputElement | null;
-      el?.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+      el?.addEventListener('input', () => {
         if (tried) setError(el, check(name));
       });
       el?.addEventListener('blur', () => {

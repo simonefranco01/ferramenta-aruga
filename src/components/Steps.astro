@@ -1,12 +1,16 @@
 ---
 // "Come funziona": righello a 3 segmenti.
+import { whatsappNumber, email } from '../lib/site';
+// I testi citano WhatsApp ed email solo se sono impostati in site.json.
+const canali = [email && 'email', whatsappNumber && 'WhatsApp'].filter(Boolean).join(' o ');
+const elenco = email && whatsappNumber ? `per telefono, ${canali}` : `per telefono o ${canali}`;
 interface Props {
   steps?: string[];
 }
 const {
   steps = [
-    'Scegli il servizio e scrivici. Puoi allegare una foto.',
-    'Ti rispondiamo via WhatsApp o email, di solito entro poche ore in orario di negozio.',
+    whatsappNumber ? 'Scegli il servizio e scrivici. Puoi mandarci una foto su WhatsApp.' : 'Scegli il servizio e scrivici dal modulo.',
+    canali ? `Ti rispondiamo ${elenco}, di solito entro poche ore in orario di negozio.` : 'Ti richiamiamo, di solito entro poche ore in orario di negozio.',
     'Preventivo gratuito, poi facciamo il lavoro.',
   ],
 } = Astro.props;
